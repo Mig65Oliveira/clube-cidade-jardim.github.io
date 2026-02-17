@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clube Residencial Cidade Jardim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-escuro: #2d4a2d;
+      --verde-medio: #4a7c4a;
+      --verde-claro: #7ab87a;
+      --verde-palido: #e8f2e8;
+      --bege: #f5f0e8;
+      --creme: #faf7f2;
+      --dourado: #b8943f;
+      --dourado-claro: #d4af6b;
+      --texto: #2a2a2a;
+      --texto-suave: #5a5a5a;
+      --branco: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--creme);
+      color: var(--texto);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ─── NAVEGAÇÃO ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(45, 74, 45, 0.97);
+      backdrop-filter: blur(10px);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--dourado);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      color: var(--branco);
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-size: 0.7rem;
+      font-family: 'Lato', sans-serif;
+      letter-spacing: 0.15em;
+      color: var(--dourado-claro);
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 0.2rem;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 400;
+      padding: 0.5rem 0.85rem;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--branco);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .nav-links a.socios-link {
+      background: var(--dourado);
+      color: var(--branco);
+      border-radius: 4px;
+    }
+
+    .nav-links a.socios-link:hover {
+      background: var(--dourado-claro);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--branco);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(45,74,45,0.85) 0%, rgba(74,124,74,0.6) 50%, rgba(45,74,45,0.75) 100%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(122,184,122,0.03) 40px,
+          rgba(122,184,122,0.03) 80px
+        ),
+        linear-gradient(135deg, #3a6b3a 0%, #5a9a5a 40%, #2d5a2d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 60% 40%, rgba(184,148,63,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(122,184,122,0.2) 0%, transparent 50%);
+      animation: heroGlow 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroGlow {
+      from { transform: scale(1) rotate(0deg); }
+      to   { transform: scale(1.05) rotate(2deg); }
+    }
+
+    .hero-leaves {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-leaf {
+      position: absolute;
+      opacity: 0.08;
+      font-size: clamp(60px, 10vw, 120px);
+      animation: floatLeaf 12s ease-in-out infinite;
+    }
+
+    .hero-leaf:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+    .hero-leaf:nth-child(2) { top: 60%; left: 90%; animation-delay: -4s; }
+    .hero-leaf:nth-child(3) { top: 80%; left: 10%; animation-delay: -8s; font-size: 80px; }
+    .hero-leaf:nth-child(4) { top: 20%; left: 80%; animation-delay: -2s; font-size: 90px; }
+
+    @keyframes floatLeaf {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(8deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(212,175,107,0.6);
+      color: var(--dourado-claro);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      background: rgba(184,148,63,0.1);
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      color: var(--branco);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--dourado-claro);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 560px;
+      margin: 1.2rem auto 2.5rem;
+      font-weight: 300;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--dourado);
+      color: var(--branco);
+    }
+
+    .btn-primary:hover {
+      background: var(--dourado-claro);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(184,148,63,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--branco);
+      border: 1.5px solid rgba(255,255,255,0.5);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--branco);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      animation: fadeUp 0.8s ease 0.4s both;
+    }
+
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--dourado-claro);
+      display: block;
+    }
+
+    .hero-stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ─── SECÇÕES GERAIS ─── */
+    section { padding: 5rem 2rem; }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--verde-medio);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--verde-escuro);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--texto-suave);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    .divider {
+      width: 50px;
+      height: 3px;
+      background: var(--dourado);
+      margin: 1.2rem 0 2rem;
+      border-radius: 2px;
+    }
+
+    /* ─── SOBRE / MISSÃO ─── */
+    #sobre {
+      background: var(--bege);
+    }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .sobre-visual {
+      position: relative;
+    }
+
+    .sobre-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--verde-palido), var(--verde-claro));
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--verde-escuro);
+      font-size: 4rem;
+      border: 1px solid rgba(74,124,74,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sobre-img-placeholder::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(circle at 30% 70%, rgba(122,184,122,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(184,148,63,0.15) 0%, transparent 40%);
+    }
+
+    .sobre-img-note {
+      font-size: 0.78rem;
+      color: var(--verde-medio);
+      font-family: 'Lato', sans-serif;
+      letter-spacing: 0.08em;
+    }
+
+    .sobre-deco {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 80px;
+      height: 80px;
+      background: var(--dourado);
+      border-radius: 50%;
+      opacity: 0.15;
+    }
+
+    .pilares {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .pilar {
+      background: var(--branco);
+      border-radius: 4px;
+      padding: 1.2rem;
+      border-left: 3px solid var(--verde-claro);
+    }
+
+    .pilar-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .pilar h4 { font-size: 0.88rem; font-weight: 700; color: var(--verde-escuro); margin-bottom: 0.2rem; }
+    .pilar p { font-size: 0.82rem; color: var(--texto-suave); line-height: 1.5; }
+
+    /* ─── NOTÍCIAS ─── */
+    #noticias {
+      background: var(--creme);
+    }
+
+    .noticias-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .noticias-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .card-noticia {
+      background: var(--branco);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .card-noticia:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(45,74,45,0.12);
+    }
+
+    .card-noticia.destaque { grid-row: span 2; }
+
+    .card-img {
+      width: 100%;
+      background: linear-gradient(135deg, var(--verde-palido) 0%, var(--verde-claro) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-noticia.destaque .card-img { height: 220px; }
+    .card-img-sm { height: 130px; }
+
+    .card-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--verde-escuro);
+      color: var(--branco);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+    }
+
+    .card-tag.evento { background: var(--dourado); }
+
+    .card-body {
+      padding: 1.3rem;
+    }
+
+    .card-data {
+      font-size: 0.72rem;
+      color: var(--verde-medio);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--texto);
+      line-height: 1.3;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-noticia.destaque .card-titulo { font-size: 1.4rem; }
+
+    .card-excerpt {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.78rem;
+      color: var(--verde-medio);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .card-link::after { content: ' →'; }
+    .card-link:hover { color: var(--verde-escuro); }
+
+    /* ─── EVENTOS ─── */
+    #eventos {
+      background: var(--verde-escuro);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #eventos::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 80% 50%, rgba(122,184,122,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 80%, rgba(184,148,63,0.08) 0%, transparent 40%);
+    }
+
+    #eventos .section-label { color: var(--verde-claro); }
+    #eventos .section-title { color: var(--branco); }
+    #eventos .section-lead { color: rgba(255,255,255,0.65); }
+    #eventos .divider { background: var(--dourado); }
+
+    .eventos-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      margin-top: 2.5rem;
+      position: relative;
+    }
+
+    .evento-item {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.5rem 2rem;
+      background: rgba(255,255,255,0.05);
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .evento-item:hover { background: rgba(255,255,255,0.1); }
+
+    .evento-data-box {
+      text-align: center;
+      background: var(--dourado);
+      border-radius: 4px;
+      padding: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .evento-dia {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--branco);
+      line-height: 1;
+      display: block;
+    }
+
+    .evento-mes {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .evento-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--branco);
+      margin-bottom: 0.3rem;
+    }
+
+    .evento-info p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .evento-tipo {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    .tipo-cultura { background: rgba(122,184,122,0.2); color: var(--verde-claro); border: 1px solid rgba(122,184,122,0.3); }
+    .tipo-manutencao { background: rgba(184,148,63,0.2); color: var(--dourado-claro); border: 1px solid rgba(184,148,63,0.3); }
+    .tipo-social { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.15); }
+
+    /* ─── GALERIA ─── */
+    #galeria {
+      background: var(--bege);
+    }
+
+    .galeria-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .galeria-filtros {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filtro-btn {
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--verde-claro);
+      background: transparent;
+      color: var(--verde-medio);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .filtro-btn.ativo, .filtro-btn:hover {
+      background: var(--verde-escuro);
+      border-color: var(--verde-escuro);
+      color: var(--branco);
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .galeria-item {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      background: linear-gradient(135deg, var(--verde-palido), var(--verde-claro));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      transition: transform 0.3s;
+    }
+
+    .galeria-item:nth-child(2) { grid-column: span 2; }
+    .galeria-item:nth-child(5) { grid-row: span 2; }
+
+    .galeria-item:hover { transform: scale(0.98); }
+
+    .galeria-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(45,74,45,0.85) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+
+    .galeria-item:hover .galeria-overlay { opacity: 1; }
+
+    .galeria-caption {
+      color: var(--branco);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── MANUTENÇÃO ─── */
+    #manutencao {
+      background: var(--creme);
+    }
+
+    .manutencao-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .card-servico {
+      background: var(--branco);
+      border-radius: 4px;
+      padding: 2rem;
+      border-top: 3px solid var(--verde-claro);
+      transition: box-shadow 0.25s;
+    }
+
+    .card-servico:hover {
+      box-shadow: 0 8px 30px rgba(45,74,45,0.1);
+    }
+
+    .servico-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--verde-palido);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-servico h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--verde-escuro);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-servico p {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      line-height: 1.7;
+    }
+
+    .servico-status {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4caf50;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+
+    .status-dot.amarelo { background: #ff9800; }
+    .status-cor { color: #4caf50; }
+    .status-cor.amarelo { color: #ff9800; }
+
+    /* ─── ÁREA DE SÓCIOS ─── */
+    #socios {
+      background: linear-gradient(135deg, var(--verde-escuro) 0%, #1a3a1a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #socios::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237ab87a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    #socios .section-label { color: var(--verde-claro); }
+    #socios .section-title { color: var(--branco); }
+    #socios .section-lead { color: rgba(255,255,255,0.65); }
+    #socios .divider { background: var(--dourado); }
+
+    .socios-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      position: relative;
+    }
+
+    .socios-beneficios {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .socios-beneficios li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .socios-beneficios li::before {
+      content: '✦';
+      color: var(--dourado);
+      font-size: 0.75rem;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .login-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .login-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--branco);
+      margin-bottom: 0.5rem;
+    }
+
+    .login-card p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      color: var(--branco);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--verde-claro);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    .form-link {
+      font-size: 0.78rem;
+      color: var(--verde-claro);
+      text-decoration: none;
+    }
+
+    .form-link:hover { text-decoration: underline; }
+
+    .btn-login {
+      background: var(--dourado);
+      color: var(--branco);
+      padding: 0.75rem 2rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: 'Lato', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .btn-login:hover {
+      background: var(--dourado-claro);
+      transform: translateY(-1px);
+    }
+
+    /* ─── CONTACTOS ─── */
+    #contactos {
+      background: var(--bege);
+    }
+
+    .contactos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contacto-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contacto-icon-box {
+      width: 44px;
+      height: 44px;
+      background: var(--verde-palido);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contacto-item h4 {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--verde-medio);
+      margin-bottom: 0.2rem;
+    }
+
+    .contacto-item p, .contacto-item a {
+      color: var(--texto);
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .contacto-item a:hover { color: var(--verde-medio); }
+
+    .form-contacto .form-group input,
+    .form-contacto .form-group textarea {
+      width: 100%;
+      background: var(--branco);
+      border: 1.5px solid rgba(0,0,0,0.12);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      color: var(--texto);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-contacto .form-group label {
+      color: var(--texto-suave);
+    }
+
+    .form-contacto .form-group input:focus,
+    .form-contacto .form-group textarea:focus {
+      border-color: var(--verde-medio);
+    }
+
+    .form-contacto .form-group input::placeholder,
+    .form-contacto .form-group textarea::placeholder {
+      color: #bbb;
+    }
+
+    .form-contacto .form-group textarea {
+      height: 110px;
+      resize: vertical;
+    }
+
+    .btn-enviar {
+      background: var(--verde-escuro);
+      color: var(--branco);
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: 'Lato', sans-serif;
+      transition: all 0.25s;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .btn-enviar:hover {
+      background: var(--verde-medio);
+    }
+
+    /* ─── RODAPÉ ─── */
+    footer {
+      background: #1a2e1a;
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 2rem 1.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--branco);
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      max-width: 240px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dourado-claro);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--verde-claro); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-bottom p { font-size: 0.78rem; }
+
+    .footer-legal {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-legal a {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+    }
+
+    .footer-legal a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ─── ANIMAÇÕES ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── MODAL GALERIA ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-content {
+      position: relative;
+      max-width: 700px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--verde-palido), var(--verde-claro));
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .modal-caption {
+      color: rgba(255,255,255,0.8);
+      margin-top: 1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: var(--branco);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    /* ─── BANNER NOTA ─── */
+    .nota-banner {
+      background: rgba(184,148,63,0.15);
+      border: 1px solid rgba(184,148,63,0.3);
+      border-radius: 4px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 0.82rem;
+      color: var(--dourado);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .noticias-grid { grid-template-columns: 1fr 1fr; }
+      .card-noticia.destaque { grid-row: auto; }
+      .galeria-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 70px; left: 0; right: 0; background: var(--verde-escuro); padding: 1rem; gap: 0.2rem; }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+      .sobre-grid, .socios-layout, .contactos-grid { grid-template-columns: 1fr; }
+      .noticias-grid { grid-template-columns: 1fr; }
+      .manutencao-grid { grid-template-columns: 1fr 1fr; }
+      .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+      .galeria-item:nth-child(2) { grid-column: span 1; }
+      .galeria-item:nth-child(5) { grid-row: auto; }
+      .hero-stats { gap: 1.5rem; }
+      .evento-item { grid-template-columns: 60px 1fr; }
+      .evento-tipo { display: none; }
+      .footer-top { grid-template-columns: 1fr; }
+      .pilares { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 3.5rem 1.2rem; }
+      .manutencao-grid { grid-template-columns: 1fr; }
+      .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-stats { flex-direction: column; gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVEGAÇÃO -->
+<nav>
+  <a href="#topo" class="nav-logo">
+    <div class="nav-logo-icon">🌿</div>
+    <div class="nav-logo-text">
+      Cidade Jardim
+      <span>Clube Residencial</span>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#noticias">Notícias</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#manutencao">Manutenção</a></li>
+    <li><a href="#contactos">Contactos</a></li>
+    <li><a href="#socios" class="socios-link">Área de Sócios</a></li>
+  </ul>
+
+  <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="topo" class="hero">
+  <div class="hero-leaves">
+    <div class="hero-leaf">🌿</div>
+    <div class="hero-leaf">🍃</div>
+    <div class="hero-leaf">🌱</div>
+    <div class="hero-leaf">🌿</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Associação Sem Fins Lucrativos · Fundada em 1985</div>
+    <h1>Clube Residencial<br><em>Cidade Jardim</em></h1>
+    <p class="hero-subtitle">
+      Preservamos os espaços verdes e a qualidade de vida da nossa urbanização,
+      unindo moradores em torno de um ambiente melhor para todos.
+    </p>
+    <div class="hero-ctas">
+      <a href="#sobre" class="btn btn-primary">Conhecer a Associação</a>
+      <a href="#socios" class="btn btn-outline">Área de Sócios</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">350+</span>
+        <span class="hero-stat-label">Famílias Associadas</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">12ha</span>
+        <span class="hero-stat-label">Área Verde Gerida</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">40+</span>
+        <span class="hero-stat-label">Anos de História</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-inner">
+    <div class="sobre-grid">
+      <div class="sobre-visual">
+        <div class="sobre-img-placeholder">
+          🌳
+          <span class="sobre-img-note">[ Fotografia da urbanização ]</span>
+        </div>
+        <div class="sobre-deco"></div>
+      </div>
+      <div>
+        <span class="section-label">A Nossa Missão</span>
+        <h2 class="section-title">Um jardim que é de todos. Cuidado por todos.</h2>
+        <div class="divider"></div>
+        <p class="section-lead">
+          O Clube Residencial Cidade Jardim é uma associação de moradores sem fins lucrativos
+          dedicada à preservação e valorização dos espaços verdes da nossa urbanização.
+          Promovemos a vida em comunidade através de iniciativas culturais, ambientais e sociais.
+        </p>
+        <div class="pilares">
+          <div class="pilar">
+            <div class="pilar-icon">🌿</div>
+            <h4>Preservação Ambiental</h4>
+            <p>Manutenção dos jardins, infraestruturas e espaços comuns.</p>
+          </div>
+          <div class="pilar">
+            <div class="pilar-icon">🎭</div>
+            <h4>Cultura e Comunidade</h4>
+            <p>Eventos, exposições e atividades para todas as idades.</p>
+          </div>
+          <div class="pilar">
+            <div class="pilar-icon">🤝</div>
+            <h4>Participação Cívica</h4>
+            <p>Representação dos moradores perante as entidades locais.</p>
+          </div>
+          <div class="pilar">
+            <div class="pilar-icon">💡</div>
+            <h4>Sustentabilidade</h4>
+            <p>Práticas ecológicas e gestão responsável dos recursos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTÍCIAS -->
+<section id="noticias">
+  <div class="section-inner">
+    <div class="noticias-header">
+      <div>
+        <span class="section-label">Última Hora</span>
+        <h2 class="section-title">Notícias e Comunicados</h2>
+        <div class="divider"></div>
+      </div>
+      <a href="#" class="btn btn-outline" style="border-color: var(--verde-claro); color: var(--verde-medio);">Ver Todas as Notícias</a>
+    </div>
+
+    <div class="nota-banner">
+      ℹ️ &nbsp;As notícias e comunicados abaixo são exemplos ilustrativos. O conteúdo real será adicionado pela associação.
+    </div>
+
+    <div class="noticias-grid">
+      <div class="card-noticia destaque reveal">
+        <div class="card-img" style="height:220px; background: linear-gradient(135deg, #d4e8d4, #7ab87a);">
+          🌺
+          <span class="card-tag">Destaque</span>
+        </div>
+        <div class="card-body">
+          <div class="card-data">20 de Janeiro, 2025</div>
+          <h3 class="card-titulo">Renovação do Jardim Central arranca em Março</h3>
+          <p class="card-excerpt">Após aprovação em Assembleia Geral, o projeto de renovação paisagística do jardim central vai avançar na primavera. As obras incluem nova rega automática, percursos pedonais e área de lazer infantil.</p>
+          <a href="#" class="card-link">Ler mais</a>
+        </div>
+      </div>
+
+      <div class="card-noticia reveal">
+        <div class="card-img card-img-sm" style="background: linear-gradient(135deg, #e8f4e8, #a8d4a8);">
+          🎨
+          <span class="card-tag evento">Evento</span>
+        </div>
+        <div class="card-body">
+          <div class="card-data">15 de Janeiro, 2025</div>
+          <h3 class="card-titulo">Exposição de Fotografia "Cores do Jardim"</h3>
+          <p class="card-excerpt">Obras de moradores retratam as quatro estações nos jardins da urbanização.</p>
+          <a href="#" class="card-link">Ler mais</a>
+        </div>
+      </div>
+
+      <div class="card-noticia reveal">
+        <div class="card-img card-img-sm" style="background: linear-gradient(135deg, #e8efe8, #9acc9a);">
+          📋
+          <span class="card-tag">Comunicado</span>
+        </div>
+        <div class="card-body">
+          <div class="card-data">8 de Janeiro, 2025</div>
+          <h3 class="card-titulo">Atas da Assembleia Geral de Dezembro disponíveis</h3>
+          <p class="card-excerpt">Os documentos da última Assembleia Geral estão disponíveis na Área de Sócios.</p>
+          <a href="#" class="card-link">Ler mais</a>
+        </div>
+      </div>
+
+      <div class="card-noticia reveal">
+        <div class="card-img card-img-sm" style="background: linear-gradient(135deg, #f0ede0, #d4c88a);">
+          🌱
+          <span class="card-tag">Ambiente</span>
+        </div>
+        <div class="card-body">
+          <div class="card-data">3 de Janeiro, 2025</div>
+          <h3 class="card-titulo">Campanha de plantação de árvores em Fevereiro</h3>
+          <p class="card-excerpt">Inscrições abertas para participar na jornada de plantação de 50 novas árvores autóctones.</p>
+          <a href="#" class="card-link">Ler mais</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos">
+  <div class="section-inner" style="position:relative">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:0.5rem;">
+      <div>
+        <span class="section-label">Agenda</span>
+        <h2 class="section-title">Próximos Eventos</h2>
+        <div class="divider"></div>
+        <p class="section-lead">Fique a par de todas as atividades culturais, sociais e de manutenção programadas para a comunidade.</p>
+      </div>
+      <a href="#" class="btn btn-outline">Ver Agenda Completa</a>
+    </div>
+
+    <div class="eventos-lista">
+      <div class="evento-item reveal">
+        <div class="evento-data-box">
+          <span class="evento-dia">15</span>
+          <span class="evento-mes">Fev</span>
+        </div>
+        <div class="evento-info">
+          <h3>Plantação Comunitária de Árvores</h3>
+          <p>09h00 – Jardim Central · Trazer luvas e calçado adequado</p>
+        </div>
+        <span class="evento-tipo tipo-manutencao">Ambiente</span>
+      </div>
+
+      <div class="evento-item reveal">
+        <div class="evento-data-box">
+          <span class="evento-dia">22</span>
+          <span class="evento-mes">Fev</span>
+        </div>
+        <div class="evento-info">
+          <h3>Concerto de Câmara — Quarteto de Cordas</h3>
+          <p>18h30 – Salão de Atos · Entrada livre para associados</p>
+        </div>
+        <span class="evento-tipo tipo-cultura">Cultura</span>
+      </div>
+
+      <div class="evento-item reveal">
+        <div class="evento-data-box" style="background: var(--verde-medio);">
+          <span class="evento-dia">01</span>
+          <span class="evento-mes">Mar</span>
+        </div>
+        <div class="evento-info">
+          <h3>Reunião de Direção — Aberta a Associados</h3>
+          <p>19h00 – Sede da Associação · Ordem de trabalhos disponível na Área de Sócios</p>
+        </div>
+        <span class="evento-tipo tipo-social">Assembleia</span>
+      </div>
+
+      <div class="evento-item reveal">
+        <div class="evento-data-box">
+          <span class="evento-dia">08</span>
+          <span class="evento-mes">Mar</span>
+        </div>
+        <div class="evento-info">
+          <h3>Inauguração da Exposição "Primavera em Cores"</h3>
+          <p>17h00 – Galeria Municipal · Obras de artistas residentes na urbanização</p>
+        </div>
+        <span class="evento-tipo tipo-cultura">Cultura</span>
+      </div>
+
+      <div class="evento-item reveal">
+        <div class="evento-data-box">
+          <span class="evento-dia">22</span>
+          <span class="evento-mes">Mar</span>
+        </div>
+        <div class="evento-info">
+          <h3>Limpeza e Manutenção dos Caminhos Pedonais</h3>
+          <p>09h30 – Entrada Sul · Voluntários bem-vindos</p>
+        </div>
+        <span class="evento-tipo tipo-manutencao">Manutenção</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="section-inner">
+    <div class="galeria-header">
+      <div>
+        <span class="section-label">Imagens</span>
+        <h2 class="section-title">Galeria Fotográfica</h2>
+        <div class="divider"></div>
+      </div>
+      <a href="#" class="btn btn-outline" style="border-color: var(--verde-claro); color: var(--verde-medio);">Ver Todas as Fotos</a>
+    </div>
+
+    <div class="galeria-filtros">
+      <button class="filtro-btn ativo" onclick="filtrar(this, 'todos')">Todos</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'jardins')">Jardins</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'eventos')">Eventos</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'comunidade')">Comunidade</button>
+    </div>
+
+    <div class="galeria-grid" id="galeriaGrid">
+      <div class="galeria-item" onclick="abrirModal('🌸', 'Jardim em Floração — Primavera 2024')" data-cat="jardins" style="background: linear-gradient(135deg, #f0d4d4, #e8a0a0);">
+        🌸
+        <div class="galeria-overlay"><span class="galeria-caption">Jardim em Floração</span></div>
+      </div>
+      <div class="galeria-item" onclick="abrirModal('🎻', 'Concerto de Verão — Agosto 2024')" data-cat="eventos" style="background: linear-gradient(135deg, #d4e4f0, #8abcd4);">
+        🎻
+        <div class="galeria-overlay"><span class="galeria-caption">Concerto de Verão</span></div>
+      </div>
+      <div class="galeria-item" onclick="abrirModal('🌳', 'Carvalho Centenário — Jardim Central')" data-cat="jardins" style="background: linear-gradient(135deg, #d4e8d4, #7ab87a);">
+        🌳
+        <div class="galeria-overlay"><span class="galeria-caption">Carvalho Centenário</span></div>
+      </div>
+      <div class="galeria-item" onclick="abrirModal('👨‍👩‍👧‍👦', 'Festa de Verão — Julho 2024')" data-cat="comunidade" style="background: linear-gradient(135deg, #f0ead4, #d4b86a);">
+        👨‍👩‍👧‍👦
+        <div class="galeria-overlay"><span class="galeria-caption">Festa de Verão</span></div>
+      </div>
+      <div class="galeria-item" onclick="abrirModal('🦋', 'Biodiversidade nos Jardins')" data-cat="jardins" style="background: linear-gradient(135deg, #ead4f0, #b880d4);">
+        🦋
+        <div class="galeria-overlay"><span class="galeria-caption">Biodiversidade</span></div>
+      </div>
+      <div class="galeria-item" onclick="abrirModal('🎨', 'Exposição de Arte — Março 2024')" data-cat="eventos" style="background: linear-gradient(135deg, #f0ddd4, #d49880);">
+        🎨
+        <div class="galeria-overlay"><span class="galeria-caption">Exposição de Arte</span></div>
+      </div>
+      <div class="galeria-item" onclick="abrirModal('🌿', 'Jardins na Névoa de Inverno')" data-cat="jardins" style="background: linear-gradient(135deg, #e4e8e4, #a0b8a0);">
+        🌿
+        <div class="galeria-overlay"><span class="galeria-caption">Inverno nos Jardins</span></div>
+      </div>
+      <div class="galeria-item" onclick="abrirModal('🤝', 'Plantação Comunitária — 2024')" data-cat="comunidade" style="background: linear-gradient(135deg, #e4f0d4, #90c060);">
+        🤝
+        <div class="galeria-overlay"><span class="galeria-caption">Plantação Comunitária</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANUTENÇÃO -->
+<section id="manutencao">
+  <div class="section-inner">
+    <span class="section-label">Gestão e Operações</span>
+    <h2 class="section-title">Manutenção das Infraestruturas</h2>
+    <div class="divider"></div>
+    <p class="section-lead">Asseguramos a manutenção permanente de todos os espaços e infraestruturas comuns da urbanização, com equipas especializadas e planos de intervenção regulares.</p>
+
+    <div class="manutencao-grid reveal">
+      <div class="card-servico">
+        <div class="servico-icon">🌳</div>
+        <h3>Jardins e Espaços Verdes</h3>
+        <p>Manutenção semanal de relvados, podas sazonais, plantação e tratamento fitossanitário de toda a área verde da urbanização.</p>
+        <div class="servico-status">
+          <div class="status-dot"></div>
+          <span class="status-cor">Em pleno funcionamento</span>
+        </div>
+      </div>
+
+      <div class="card-servico">
+        <div class="servico-icon">💧</div>
+        <h3>Rede de Rega e Água</h3>
+        <p>Supervisão e manutenção do sistema de rega automática, lagoas ornamentais e infraestrutura hídrica dos espaços comuns.</p>
+        <div class="servico-status">
+          <div class="status-dot amarelo"></div>
+          <span class="status-cor amarelo">Intervenção programada</span>
+        </div>
+      </div>
+
+      <div class="card-servico">
+        <div class="servico-icon">🛤️</div>
+        <h3>Caminhos e Pavimentos</h3>
+        <p>Manutenção dos percursos pedonais, ciclovias internas e pavimentos dos espaços comuns da urbanização.</p>
+        <div class="servico-status">
+          <div class="status-dot"></div>
+          <span class="status-cor">Em pleno funcionamento</span>
+        </div>
+      </div>
+
+      <div class="card-servico">
+        <div class="servico-icon">💡</div>
+        <h3>Iluminação Pública</h3>
+        <p>Gestão da rede de iluminação dos jardins e arruamentos internos, incluindo programa de substituição por LED.</p>
+        <div class="servico-status">
+          <div class="status-dot"></div>
+          <span class="status-cor">Em pleno funcionamento</span>
+        </div>
+      </div>
+
+      <div class="card-servico">
+        <div class="servico-icon">🏠</div>
+        <h3>Instalações e Equipamentos</h3>
+        <p>Manutenção do salão de atos, parque infantil, campos desportivos e demais equipamentos comunitários.</p>
+        <div class="servico-status">
+          <div class="status-dot"></div>
+          <span class="status-cor">Em pleno funcionamento</span>
+        </div>
+      </div>
+
+      <div class="card-servico">
+        <div class="servico-icon">♻️</div>
+        <h3>Sustentabilidade e Resíduos</h3>
+        <p>Programa de compostagem comunitária, recolha seletiva e iniciativas de redução do impacte ambiental da urbanização.</p>
+        <div class="servico-status">
+          <div class="status-dot"></div>
+          <span class="status-cor">Em pleno funcionamento</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÁREA DE SÓCIOS -->
+<section id="socios">
+  <div class="section-inner">
+    <div class="socios-layout">
+      <div>
+        <span class="section-label">Membros</span>
+        <h2 class="section-title">Área Reservada a Sócios</h2>
+        <div class="divider"></div>
+        <p class="section-lead">Como sócio, tem acesso a informação exclusiva, documentos oficiais e serviços da associação.</p>
+
+        <ul class="socios-beneficios">
+          <li>Atas e documentos das Assembleias Gerais</li>
+          <li>Relatórios de gestão e contas anuais</li>
+          <li>Planos de manutenção e obras programadas</li>
+          <li>Regulamentos internos e estatutos</li>
+          <li>Formulários e pedidos de intervenção</li>
+          <li>Inscrições prioritárias em eventos exclusivos</li>
+          <li>Comunicações e circulares da direção</li>
+        </ul>
+
+        <p style="font-size:0.82rem; color:rgba(255,255,255,0.4); margin-top:1.5rem;">
+          Ainda não é sócio? <a href="#contactos" style="color: var(--verde-claro); text-decoration:none;">Contacte-nos</a> para informações sobre como aderir.
+        </p>
+      </div>
+
+      <div class="login-card">
+        <h3>Entrar na Área de Sócios</h3>
+        <p>Introduza as suas credenciais para aceder.</p>
+
+        <div class="form-group">
+          <label>Número de sócio ou e-mail</label>
+          <input type="text" placeholder="ex: 00123 ou joao@email.com">
+        </div>
+        <div class="form-group">
+          <label>Palavra-passe</label>
+          <input type="password" placeholder="••••••••">
+        </div>
+        <div class="form-actions">
+          <a href="#" class="form-link">Esqueci a palavra-passe</a>
+          <button class="btn-login">Entrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTOS -->
+<section id="contactos">
+  <div class="section-inner">
+    <div class="contactos-grid">
+      <div>
+        <span class="section-label">Fale Connosco</span>
+        <h2 class="section-title">Contactos</h2>
+        <div class="divider"></div>
+        <p class="section-lead">A direção está disponível para receber sugestões, reportar problemas e prestar esclarecimentos.</p>
+
+        <div style="margin-top:2rem;">
+          <div class="contacto-item">
+            <div class="contacto-icon-box">📍</div>
+            <div>
+              <h4>Morada da Sede</h4>
+              <p>Rua das Acácias, n.º 12<br>Urbanização Cidade Jardim<br>2700-000 Amadora</p>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-icon-box">📞</div>
+            <div>
+              <h4>Telefone</h4>
+              <a href="tel:+351210000000">+351 21 000 00 00</a>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-icon-box">✉️</div>
+            <div>
+              <h4>E-mail Geral</h4>
+              <a href="mailto:geral@cidadejardim.pt">geral@cidadejardim.pt</a>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-icon-box">🕐</div>
+            <div>
+              <h4>Horário de Atendimento</h4>
+              <p>Terça e Quinta-feira<br>18h00 – 20h00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-contacto">
+        <h3 style="font-family:'Playfair Display',serif; color:var(--verde-escuro); font-size:1.3rem; margin-bottom:1.5rem;">Enviar Mensagem</h3>
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" placeholder="O seu nome">
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" placeholder="o-seu-email@exemplo.com">
+        </div>
+        <div class="form-group">
+          <label>Assunto</label>
+          <input type="text" placeholder="ex: Pedido de manutenção">
+        </div>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea placeholder="Descreva o seu assunto..."></textarea>
+        </div>
+        <button class="btn-enviar">Enviar Mensagem</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Clube Residencial<br>Cidade Jardim</h3>
+        <p>Associação de moradores sem fins lucrativos dedicada à preservação dos espaços verdes e à promoção da vida em comunidade.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#sobre">Sobre a Associação</a></li>
+          <li><a href="#noticias">Notícias</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#manutencao">Manutenção</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Associados</h4>
+        <ul>
+          <li><a href="#socios">Área de Sócios</a></li>
+          <li><a href="#">Como Aderir</a></li>
+          <li><a href="#">Estatutos</a></li>
+          <li><a href="#">Quotas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#">Sede da Associação</a></li>
+          <li><a href="mailto:geral@cidadejardim.pt">geral@cidadejardim.pt</a></li>
+          <li><a href="tel:+351210000000">+351 21 000 00 00</a></li>
+          <li><a href="#">Reportar Problema</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Clube Residencial Cidade Jardim · Associação sem fins lucrativos</p>
+      <div class="footer-legal">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">RGPD</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL GALERIA -->
+<div class="modal-overlay" id="modalOverlay" onclick="fecharModal(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="fecharModal()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <p class="modal-caption" id="modalCaption"></p>
+  </div>
+</div>
+
+<script>
+  // Navegação móvel
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Fechar nav ao clicar num link
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Auto-revelar cards vizinhos com atraso
+  document.querySelectorAll('.card-noticia, .card-servico, .evento-item').forEach((el, i) => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+
+  // Galeria: filtros
+  function filtrar(btn, cat) {
+    document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('ativo'));
+    btn.classList.add('ativo');
+    document.querySelectorAll('.galeria-item').forEach(item => {
+      if (cat === 'todos' || item.dataset.cat === cat) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // Modal galeria
+  function abrirModal(emoji, caption) {
+    document.getElementById('modalImg').textContent = emoji;
+    document.getElementById('modalCaption').textContent = caption;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function fecharModal(event) {
+    if (!event || event.target === document.getElementById('modalOverlay') || event.target.classList.contains('modal-close')) {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fecharModal({ target: document.getElementById('modalOverlay') });
+  });
+</script>
+
+</body>
+</html>
